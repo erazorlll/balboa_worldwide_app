@@ -19,7 +19,7 @@ Gem::Specification.new do |s|
   s.executables = Dir["exe/*"].map { |f| File.basename(f) }
   s.files = Dir["{exe,lib}/**/*"]
 
-  s.required_ruby_version = ">= 2.5"
+  s.required_ruby_version = ">= 3.2"
 
   s.add_dependency "ccutrer-serialport", "~> 1.0"
   s.add_dependency "digest-crc", "~> 0.4"
@@ -27,9 +27,4 @@ Gem::Specification.new do |s|
   s.add_dependency "mqtt-homie-homeassistant", "~> 1.0", ">= 1.0.5"
   s.add_dependency "net-telnet-rfc2217", "~> 1.0"
   s.add_dependency "sd_notify", "~> 0.1.1"
-
-  s.add_development_dependency "byebug", "~> 11.0"
-  s.add_development_dependency "rake", "~> 13.0"
-  s.add_development_dependency "rubocop-inst", "~> 1"
-  s.add_development_dependency "rubocop-rake", "~> 0.6"
 end
