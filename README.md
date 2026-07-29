@@ -35,6 +35,27 @@ sudo systemctl enable bwa_mqtt_bridge
 sudo systemctl start bwa_mqtt_bridge
 ```
 
+### Running multiple spas against one broker
+
+By default the bridge publishes as the Homie device `bwa`. If you run more than
+one spa (say a hot tub and a pool) against the same MQTT broker, give each
+bridge its own identity via environment variables, otherwise they will overwrite
+each other's topics and Home Assistant entities:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `HOMIE_DEVICE_ID` | `bwa` | Homie device id. Must match `/\A[a-z0-9][a-z0-9-]*\z/`. Determines the MQTT topic, the Home Assistant device identity, and every entity's `unique_id`. |
+| `HOMIE_DEVICE_NAME` | `BWA Link` | Display name only, free-form. |
+| `HOMIE_ROOT_TOPIC` | `homie` | Root MQTT topic. |
+
+```sh
+HOMIE_DEVICE_ID=pool HOMIE_DEVICE_NAME="Pool" bwa_mqtt_bridge mqtt://... tcp://...
+```
+
+Note that changing `HOMIE_DEVICE_ID` on an existing installation creates new
+Home Assistant entities, since the `unique_id` is derived from it. The previous
+entities become orphaned and have to be removed manually.
+
 Several properties also accept the non-Homie conforming value of `toggle` to
 indicate to cycle through available values, instead of going to a specifc
 value. These properties are:

@@ -21,10 +21,18 @@ class MQTTBridge
                          target_temperature].freeze
   private_constant :SIMPLE_PROPERTIES
 
-  def initialize(mqtt_uri, bwa, device_id: "bwa2", root_topic: "homie")
+  # The Homie device id determines the MQTT topic as well as the Home Assistant
+  # device identity and every entity's unique_id, so it must be unique per spa
+  # when running multiple bridges against the same broker. It has to be a valid
+  # Homie id (/\A[a-z0-9][a-z0-9-]*\z/); anything else raises at startup.
+  def initialize(mqtt_uri,
+                 bwa,
+                 device_id: ENV.fetch("HOMIE_DEVICE_ID", "bwa"),
+                 device_name: ENV.fetch("HOMIE_DEVICE_NAME", "BWA Link"),
+                 root_topic: ENV.fetch("HOMIE_ROOT_TOPIC", "homie"))
     Thread.abort_on_exception = true
 
-    @homie = MQTT::Homie::Device.new(device_id, "BWA Link 2", mqtt: mqtt_uri, root_topic:)
+    @homie = MQTT::Homie::Device.new(device_id, device_name, mqtt: mqtt_uri, root_topic:)
     @bwa = bwa
 
     # spin until we have a full configuration
